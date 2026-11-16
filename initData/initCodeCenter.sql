@@ -1,6 +1,6 @@
 -- MySQL dump 10.13  Distrib 8.4.2, for macos14 (arm64)
 --
--- Host: 192.168.88.21    Database: uw_code
+-- Host: 10.0.0.10    Database: uw_code
 -- ------------------------------------------------------
 -- Server version	8.4.6
 
