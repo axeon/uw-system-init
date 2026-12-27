@@ -166,6 +166,10 @@ create_index_templates() {
 EOF
 
     # 业务日志 (*.log)，保留 180 天
+    # bizId 显式定成 keyword：操作日志 (uw.auth.action.log) 的业务键可能是字符串 (如发布环境代码、
+    # 配置键)，交给动态映射会被首批的全数字值定成 long，之后字符串键的文档全部被拒收。
+    # 已有环境补这条模板后要手动滚动一次数据流 (POST uw.auth.action.log/_rollover)，
+    # 新建的后备索引才用新映射；旧后备索引不改，按保留期自然过期。
     put_index_template "uw-biz-log" <<'EOF'
 {
   "priority": 10,
@@ -187,7 +191,8 @@ EOF
       "_source": { "mode": "synthetic" },
       "_routing": { "required": false },
       "subobjects": true,
-      "dynamic_templates": []
+      "dynamic_templates": [],
+      "properties": { "bizId": { "type": "keyword" } }
     },
     "lifecycle": { "enabled": true, "data_retention": "180d" }
   },
